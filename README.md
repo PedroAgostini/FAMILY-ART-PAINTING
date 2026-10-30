@@ -121,11 +121,11 @@ e suba o `index.html` junto com os arquivos alterados.
 
 ### Formulário
 
-Abra `assets/js/main.js` e preencha `FORM_ENDPOINT` com um endpoint do [Formspree](https://formspree.io/) ou similar. Sem ele, o envio abre o app de e-mail do visitante com o pedido preenchido.
+Cada pedido vai ao mesmo tempo para o Web3Forms (e-mail, chave em `WEB3FORMS_KEY`) e para o webhook de leads da agência (`WEBHOOK_URL`, form id `form01`), configurados no topo de `assets/js/main.js`. O visitante vê a confirmação quando pelo menos um dos dois aceita o envio.
 
 ### Antispam
 
-- Campo invisível `_gotcha` (o Formspree também filtra por ele)
+- Campo invisível `_gotcha`
 - Envios com menos de 4 segundos de interação são descartados
 - Mensagens com links são descartadas, e o robô recebe um falso "Thank you"
 - O e-mail não aparece inteiro no HTML; o JavaScript monta o link
@@ -135,10 +135,9 @@ Abra `assets/js/main.js` e preencha `FORM_ENDPOINT` com um endpoint do [Formspre
 
 - [ ] Substituir os 3 depoimentos marcados como `[Placeholder]` pelos reviews reais do Google
 - [ ] Confirmar com o cliente o selo "Licensed and insured"
-- [ ] Configurar o `FORM_ENDPOINT`
 - [ ] Validar as cidades atendidas
 - [ ] Trocar as imagens geradas por IA dos cards de serviço (`images/generated/`) por fotos reais quando o cliente enviar
-- [ ] No lançamento, trocar `family.escolats.com.br` por `familyartpainting.com` em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`
+- [x] Domínio final `familyartpainting.com` aplicado em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`
 
 ## Créditos
 

@@ -1,5 +1,7 @@
 # ==========================================================================
 # Family Art Painting | Apache configuration
+# Domain: https://familyartpainting.com/
+# Landing page: https://familyartpainting.com/lp/
 # Test environment: https://family.escolats.com.br/
 # ==========================================================================
 
@@ -22,7 +24,8 @@ AddDefaultCharset utf-8
   AddType font/woff                   woff
   AddType text/javascript             js mjs
   AddType application/xml             xml
-  AddCharset utf-8 .html .css .js .mjs .json .webmanifest .xml .txt .svg
+  AddType text/vcard                  vcf
+  AddCharset utf-8 .vcf .html .css .js .mjs .json .webmanifest .xml .txt .svg
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -51,12 +54,24 @@ AddDefaultCharset utf-8
   # ------------------------------------------------------------------------
   # Antispam: refuse known e-mail harvesters and scraping tools
   # ------------------------------------------------------------------------
-  RewriteCond %{HTTP_USER_AGENT} (EmailCollector|EmailSiphon|EmailWolf|ExtractorPro|WebEMailExtrac|EmailHarvest|Harvest|CherryPicker|WebBandit|WebStripper|HTTrack|Zeus|grub-client|libwww-perl|Java/1\.|python-requests|Go-http-client) [NC]
+  RewriteCond %{HTTP_USER_AGENT} (EmailCollector|EmailSiphon|EmailWolf|ExtractorPro|WebEMailExtrac|EmailHarvest|Harvest|CherryPicker|WebBandit|WebStripper|HTTrack|Zeus|grub-client|libwww-perl|Java/1\.|python-requests|Go-http-client|MJ12bot|DotBot|BLEXBot|SemrushBot|AhrefsBot|PetalBot|MegaIndex) [NC]
   RewriteRule ^ - [F,L]
   # Empty user agent on anything but the home page
   RewriteCond %{HTTP_USER_AGENT} ^-?$
   RewriteCond %{REQUEST_URI} !^/$
   RewriteRule ^ - [F,L]
+  # Common exploit probes (WordPress, PHP admin panels, env files)
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|phpmyadmin|administrator|cgi-bin)(/|$) - [R=404,L,NC]
+
+  # ------------------------------------------------------------------------
+  # Pages from the old Hostinger site: send visitors and Google to the
+  # matching section of the home page (keeps old links and rankings)
+  # ------------------------------------------------------------------------
+  RewriteRule ^about/?$ /#about [R=301,L,NE,NC]
+  RewriteRule ^(services|interior-painting|exterior-painting|cabinet-painting|commercial-painting|pressure-washing|drywall-repair|deck-and-fence-painting)/?$ /#services [R=301,L,NE,NC]
+  RewriteRule ^gallery/?$ /#work [R=301,L,NE,NC]
+  RewriteRule ^reviews/?$ /#reviews [R=301,L,NE,NC]
+  RewriteRule ^(contact|locations)/?$ /#contact [R=301,L,NE,NC]
 
   # ------------------------------------------------------------------------
   # Test environment: its own robots.txt (blocks crawlers)
@@ -106,7 +121,7 @@ AddDefaultCharset utf-8
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://formspree.io; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io mailto:; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://api.web3forms.com https://ironwarden.eusouts.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
   Header unset X-Powered-By
   Header always unset X-Powered-By
 
@@ -130,7 +145,8 @@ AddDefaultCharset utf-8
 # Cache
 # HTML is always revalidated, so a new upload shows at once.
 # CSS and JS are versioned (?v=) in index.html: bump the version to clear
-# every visitor's cache (node tools/cache-bust.mjs).
+# every visitor's cache (node tools/cache-bust.mjs updates every page,
+# including lp/index.html).
 # --------------------------------------------------------------------------
 <IfModule mod_expires.c>
   ExpiresActive On

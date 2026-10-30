@@ -1,0 +1,65 @@
+/* Extras on top of the original builder CSS (site.css): legal links strip and text pages. */
+
+.legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0 16px 28px;
+  background: rgb(219, 219, 219);
+  font-family: 'Krona One', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgb(155, 0, 4);
+}
+.legal-links a { color: rgb(155, 0, 4); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links a:hover { color: rgb(0, 0, 0); }
+
+.text-page { background: #fff; padding: 72px 16px 96px; }
+.text-page__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  font-family: 'Jost', sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #1d1e20;
+}
+.text-page h1,
+.text-page h2 {
+  font-family: 'Krona One', sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgb(155, 0, 4);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.text-page h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; }
+.text-page h2 { font-size: clamp(18px, 2.4vw, 22px); margin: 40px 0 10px; }
+.text-page p { margin: 0 0 14px; font-family: 'Jost', sans-serif; font-size: 17px; line-height: 1.7; }
+.text-page a { color: rgb(155, 0, 4); text-decoration: underline; text-underline-offset: 3px; }
+.text-page a:hover { color: #000; }
+.text-page__date { color: #727586; font-size: 15px; }
+
+.text-page__center { text-align: center; padding: 24px 0; }
+.text-page__code {
+  font-family: 'Krona One', sans-serif;
+  font-size: clamp(72px, 14vw, 140px);
+  line-height: 1;
+  color: rgb(155, 0, 4);
+  margin: 0 0 8px !important;
+}
+.text-page .text-page__button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 40px;
+  border-radius: 11px;
+  background: rgb(155, 0, 4);
+  color: #fff;
+  font-family: 'Krona One', sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.text-page .text-page__button:hover { background: rgb(50, 50, 50); color: #fff; }
+.text-page a:focus-visible,
+.legal-links a:focus-visible { outline: 2px solid #357df9; outline-offset: 3px; }

@@ -2,11 +2,11 @@
 (function () {
   'use strict';
 
-  // Form delivery. Paste a Formspree (https://formspree.io/f/xxxx) or similar endpoint here.
-  // Left empty, the form opens the visitor's email app with the request filled in.
-  var FORM_ENDPOINT = '';
-  // Address kept in parts so e-mail harvesters reading the source find nothing
-  var FORM_EMAIL = ['contactus', 'familyartpainting.com'].join('@');
+  // Form delivery: each lead goes to Web3Forms (e-mail) and to the agency webhook at the same time.
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_KEY = '3d4af220-2082-4394-bac9-b98a8938e7d0';
+  var WEBHOOK_URL = 'https://ironwarden.eusouts.com/hooks/leads/QWNsCOMwzY0o1AD0ZG6OkohDD8vVYzoX6dypyFYuT1A';
+  var FORM_ID = 'form01';
   // Antispam: a person needs at least this long to fill three steps
   var MIN_FILL_MS = 4000;
 
@@ -418,16 +418,36 @@
         status.textContent = 'Something went wrong sending the form. Please call or text (774) 828-0102.';
       };
 
-      if (FORM_ENDPOINT) {
-        fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-          .then(function (r) { if (r.ok) done(); else fail(); })
-          .catch(fail);
-      } else {
-        var lines = [];
-        data.forEach(function (v, k) { if (v) lines.push(k.replace('_', ' ') + ': ' + v); });
-        window.location.href = 'mailto:' + FORM_EMAIL + '?subject=' + encodeURIComponent('Free estimate request from ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
-        setTimeout(done, 600);
-      }
+      var fields = {};
+      data.forEach(function (v, k) { fields[k] = String(v).trim(); });
+      var lead = {
+        form_id: FORM_ID,
+        site: 'familyartpainting.com',
+        page: location.href,
+        submitted_at: new Date().toISOString()
+      };
+      Object.keys(fields).forEach(function (k) { lead[k] = fields[k]; });
+
+      var post = function (url, payload) {
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+      };
+
+      var mail = { access_key: WEB3FORMS_KEY, subject: 'Free estimate request: ' + fields.name, from_name: 'Family Art Painting website', replyto: fields.email, botcheck: '', 'form id': FORM_ID };
+      Object.keys(fields).forEach(function (k) { mail[k.replace(/_/g, ' ')] = fields[k]; });
+      var toWeb3Forms = post(WEB3FORMS_URL, mail)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.success) throw new Error('web3forms'); });
+      var toWebhook = post(WEBHOOK_URL, lead);
+
+      // The lead counts as delivered when at least one of the two destinations accepts it.
+      Promise.allSettled([toWeb3Forms, toWebhook]).then(function (results) {
+        if (results.some(function (r) { return r.status === 'fulfilled'; })) done(); else fail();
+      });
     });
   }
 
