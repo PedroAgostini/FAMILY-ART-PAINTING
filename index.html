@@ -32,7 +32,10 @@
   <link rel="author" type="text/plain" href="/humans.txt">
   <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/holiday/thanksgiving-mobile.webp" media="(max-width: 1023px)">
+  <link rel="preload" as="image" href="images/holiday/thanksgiving-desktop.webp" media="(min-width: 1024px)">
   <link rel="stylesheet" href="assets/css/styles.css?v=202610301524">
+  <link rel="stylesheet" href="assets/css/holiday.css?v=20261123">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -127,25 +130,15 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="scene" data-scene>
-<picture class="plane plane-photo" data-depth="0.22"><img src="images/hero-house.webp" alt="" width="1600" height="739" fetchpriority="high" decoding="async"></picture>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="falling" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="grain" aria-hidden="true"></div>
-      </div>
-
-      <div class="container hero-inner">
-        <div class="hero-copy" data-hero-copy>
-          <h1 id="hero-title" class="hero-title">Professional House Painting in Massachusetts</h1>
-          <p class="hero-sub">A family-owned painting company in Marlborough, MA, dedicated to bringing excellence and top-quality materials to every room in your home.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#contact">Book Your Home Visit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost-light btn-lg" href="tel:+17748280102"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> (774) 828-0102</a>
-          </div>
-        </div>
+    <section class="hero hero--holiday" id="top" aria-labelledby="hero-title">
+      <picture class="holiday-bg">
+        <source media="(min-width: 1024px)" srcset="images/holiday/thanksgiving-desktop.webp" width="1920" height="800">
+        <img src="images/holiday/thanksgiving-mobile.webp" alt="" width="1080" height="2850" fetchpriority="high">
+      </picture>
+      <div class="holiday-copy" data-hero-copy>
+        <h1 id="hero-title" class="holiday-title"><span class="tl">From Our Family</span> <span class="tl">to Yours</span></h1>
+        <p class="holiday-sub">Leonardo, Josilaine and our Marlborough crew are thankful for you; book a free home visit for your winter interior painting.</p>
+        <a class="btn btn-primary btn-lg" href="#contact">Book Your Winter Visit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
