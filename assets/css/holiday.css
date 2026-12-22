@@ -1,0 +1,31 @@
+/* Christmas hero (seasonal). Remove this file, its <link> and the .hero--holiday markup to restore the regular hero. */
+section.hero.hero--holiday {
+  --art: 72vw; /* height of the artwork at the bottom of the phone banner */
+  position: relative; isolation: isolate; overflow: hidden;
+  display: block; min-height: 0; height: auto;
+  background: #590A13; color: #fff;
+  padding: 112px 20px calc(var(--art) + 20px);
+  text-align: center;
+}
+.holiday-bg img { position: absolute; left: 0; bottom: 0; z-index: -1; display: block; width: 100%; height: auto; max-width: none; }
+.holiday-copy { position: relative; display: grid; justify-items: center; gap: 18px; max-width: 520px; margin-inline: auto; }
+.holiday-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 1rem + 4.6vw, 3rem); line-height: 1.05; color: #fff; text-wrap: balance; }
+.holiday-sub { margin: 0; max-width: 38ch; font-family: var(--sans); font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, .9); text-wrap: balance; }
+
+@media (min-width: 1024px) {
+  /* the whole banner fits the first screen; the header floats over the banner top, as in the approved preview */
+  section.hero.hero--holiday { display: grid; align-items: center; height: min(41.667vw, 100svh); padding: 76px 6vw 0; text-align: left; }
+  .holiday-bg img { inset: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .holiday-copy { justify-items: start; gap: clamp(14px, 1.3vw, 24px); margin: 0; max-width: 34vw; }
+  /* two lines for the headline, two for the sub */
+  .holiday-title { font-size: 3.3vw; }
+  .holiday-title .tl { display: block; white-space: nowrap; }
+  .holiday-sub { font-size: clamp(.9rem, 1.1vw, 1.4rem); max-width: 30vw; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .holiday-sub { font-size: .8rem; max-width: 34vw; }
+}
+section.hero.hero--holiday::before, section.hero.hero--holiday::after { content: none; display: none; }
+/* white CTA: the brand red button would vanish on the red panel */
+.holiday-copy .btn-primary { background: #fff; color: var(--navy); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
+.holiday-copy .btn-primary:hover { background: #f3f1ee; color: var(--navy); }
